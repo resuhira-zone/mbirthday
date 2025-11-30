@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday Madhovi 🎉</title>
+<style>
+  :root{
+    --bg1:#0f172a;
+    --bg2:#0b3b3b;
+    --accent:#ff6b6b;
+    --accent2:#ffd86b;
+    --glass: rgba(255,255,255,0.06);
+    --glass-2: rgba(255,255,255,0.03);
+    --text: #fff;
+    --muted: rgba(255,255,255,0.7);
+  }
+  html,body{
+    height:100%;
+    margin:0;
+    font-family: Inter, ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(160deg,var(--bg1), var(--bg2) 60%);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow:hidden;
+  }
+
+  /* container */
+  .stage{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:48px;
+    box-sizing:border-box;
+  }
+
+  /* Card */
+  .card{
+    width:min(980px,94%);
+    max-width:1100px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+    border-radius:20px;
+    box-shadow: 0 10px 40px rgba(2,6,23,0.6);
+    padding:28px;
+    display:grid;
+    grid-template-columns: 1fr 420px;
+    gap:28px;
+    align-items:center;
+    position:relative;
+    overflow:visible;
+  }
+
+  /* Left area: message */
+  .left{
+    padding:18px 6px;
+  }
+  .title{
+    font-size: clamp(28px, 4.8vw, 48px);
+    font-weight:800;
+    letter-spacing:-0.02em;
+    margin:6px 0;
+    line-height:1.02;
+    text-shadow: 0 6px 30px rgba(255,107,107,0.08);
+  }
+  .title .name{
+    display:inline-block;
+    color:var(--accent);
+    background: linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+  }
+  .subtitle{
+    margin:12px 0 20px 0;
+    color:var(--muted);
+    font-size:15px;
+    max-width:70%;
+  }
+
+  /* Controls */
+  .controls{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+    border:1px solid rgba(255,255,255,0.06);
+    color:var(--text);
+    padding:10px 16px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:600;
+    display:inline-flex;
+    gap:8px;
+    align-items:center;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn:hover{ transform:translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.45); }
+  .btn.secondary{
+    background:transparent;
+    border:1px dashed rgba(255,255,255,0.06);
+    color:var(--muted);
+    font-weight:600;
+  }
+
+  /* Right: decorative area */
+  .right{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    min-height:340px;
+  }
+
+  /* cake */
+  .cake{
+    width:280px;
+    height:320px;
+    position:relative;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    pointer-events:none;
+  }
+  .cake .layer{
+    width:220px;
+    border-radius:18px;
+    box-shadow: 0 10px 20px rgba(2,6,23,0.5);
+  }
+  .cake .layer.bottom{
+    height:110px;
+    background: linear-gradient(180deg,#7b3f3f,#5c2525);
+    margin-bottom:10px;
+  }
+  .cake .layer.top{
+    height:84px;
+    background: linear-gradient(180deg,#ffd1d1,#ff9f9f);
+    margin-bottom:10px;
+    width:240px;
+    transform:translateY(-6px);
+  }
+  .icing{
+    position:absolute;
+    top:80px;
+    width:260px;
+    height:48px;
+    background: linear-gradient(90deg,#fff7e6,#fff0d1);
+    border-radius:22px;
+    left:50%;
+    transform:translateX(-50%) rotate(-3deg);
+    box-shadow: inset 0 -6px 18px rgba(0,0,0,0.06);
+  }
+  .candles{
+    position:absolute;
+    top:22px;
+    display:flex;
+    gap:14px;
+    transform:translateX(-50%);
+    left:50%;
+  }
+  .candle{
+    width:10px;
+    height:42px;
+    background:linear-gradient(180deg,#fff,#ffefc4);
+    border-radius:4px;
+    position:relative;
+    box-shadow:0 2px 6px rgba(0,0,0,0.25);
+    transform-origin:center bottom;
+    animation: candleSway 3s ease-in-out infinite;
+  }
+  .candle:nth-child(2){ animation-delay:.2s; }
+  .candle:nth-child(3){ animation-delay:.5s; }
+
+  .flame{
+    position:absolute;
+    top:-14px;
+    left:50%;
+    transform:translateX(-50%);
+    width:14px;
+    height:18px;
+    border-radius:50% 50% 50% 50%;
+    background: radial-gradient(circle at 40% 35%, #fff9c4 0%, #ffd86b 30%, #ff6b6b 60%);
+    filter: blur(.4px);
+    animation: flicker 0.18s infinite;
+  }
+
+  @keyframes flicker{
+    0%{ transform:translateX(-50%) scale(1); opacity:1; }
+    50%{ transform:translateX(-50%) scale(.92); opacity:.9;}
+    100%{ transform:translateX(-50%) scale(1); opacity:1;}
+  }
+  @keyframes candleSway{
+    0%{ transform:rotate(0deg) }
+    50%{ transform:rotate(3deg) }
+    100%{ transform:rotate(0deg) }
+  }
+
+  /* balloons */
+  .balloon{
+    position:absolute;
+    bottom:-20%;
+    width:72px;
+    height:96px;
+    border-radius:50% 50% 45% 45%;
+    opacity:.96;
+    transform-origin:center bottom;
+    animation: floatUp linear infinite;
+    box-shadow: inset -8px -10px 30px rgba(0,0,0,0.12);
+  }
+  .balloon:after{
+    content:"";
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    bottom:-22px;
+    width:2px;
+    height:72px;
+    background:linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.08));
+    border-radius:1px;
+    filter: blur(.2px);
+  }
+  @keyframes floatUp{
+    0%{ transform: translateY(20vh) scale(.96) }
+    100%{ transform: translateY(-40vh) scale(1.04) }
+  }
+
+  /* confetti canvas overlay */
+  #confetti{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:60;
+  }
+
+  /* little footer */
+  .footer{
+    grid-column:1/-1;
+    margin-top:14px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:var(--muted);
+    font-size:13px;
+  }
+
+  /* Notification system */
+  .notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.1);
+    z-index: 1000;
+    transform: translateX(120%);
+    transition: transform 0.3s ease;
+    font-size: 14px;
+    font-weight: 600;
+    max-width: 300px;
+  }
+
+  /* Smoke animation */
+  @keyframes smokeRise {
+    0% { transform: translateX(-50%) scale(1); opacity: 1; }
+    100% { transform: translateX(-50%) translateY(-30px) scale(2); opacity: 0; }
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+      radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.05) 0%, transparent 50%);
+    animation: backgroundShift 20s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  @keyframes backgroundShift {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.1) rotate(180deg); }
+  }
+
+  /* Mobile improvements */
+  @media (max-width:840px){
+    .card{ grid-template-columns:1fr; }
+    .right{ order:-1; margin-bottom:6px; }
+    .subtitle{ max-width:100%; }
+  }
+
+  @media (max-width: 640px) {
+    .stage { padding: 20px 12px; }
+    .card { padding: 20px 16px; gap: 20px; }
+    .controls { justify-content: center; }
+    .btn { flex: 1; min-width: 140px; justify-content: center; }
+    .btn { padding: 14px 16px; font-size: 15px; }
+    .notification {
+      top: 10px;
+      right: 10px;
+      left: 10px;
+      max-width: none;
+    }
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<div class="stage">
+  <div class="card" role="region" aria-label="Birthday card for Madhovi">
+    <div class="left">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:62px;height:62px;border-radius:14px;background:linear-gradient(135deg,#ffe8e8,#ffdcd0);display:flex;align-items:center;justify-content:center;font-weight:800;color:#6b2a2a">🎂</div>
+        <div>
+          <div style="font-size:12px;color:var(--muted);font-weight:700">Special Day</div>
+          <h1 class="title">Happy Birthday, <span class="name" id="recipientName">Madhovi mahto</span>!</h1>
+        </div>
+      </div>
+
+      <p class="subtitle" id="wishText">
+        Tumhari har subah chamkile rang laaye, har sapna sach ho aur muskurahat kabhi kam na ho. Aaj ka din mitha, pyara aur yaadon se bhara ho! 🎉💖
+      </p>
+
+      <div class="controls" aria-hidden="false">
+        <button class="btn" id="btnConfetti" title="Confetti fayr karo">🎊 Show Confetti</button>
+        <button class="btn" id="btnBalloons">🎈 Toggle Balloons</button>
+        <button class="btn" id="btnPlay" aria-pressed="false">▶︎ Play Melody</button>
+        <button class="btn" id="btnWizard">🧙 Theme Wizard</button>
+        <button class="btn secondary" id="btnPresetWishes">📝 Preset Wishes</button>
+        <button class="btn secondary" id="btnCustomize">✏️ Customize Text</button>
+        <button class="btn secondary" id="btnScreenshot">📷 Download Card</button>
+      </div>
+
+      <div style="margin-top:18px;color:var(--muted);font-size:13px;max-width:75%;">
+        HAPPY BIRTHDAY MADHOVI DIDI
+      </div>
+    </div>
+
+    <div class="right" aria-hidden="true">
+      <div class="cake" id="cake">
+        <div class="icing"></div>
+        <div class="candles" aria-hidden="true">
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+        </div>
+        <div class="layer top"></div>
+        <div class="layer bottom"></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div> 💜💝</div>
+      <div id="nowDate" style="opacity:0.9"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Balloon templates (JS will clone & animate) -->
+<template id="balloonTpl">
+  <div class="balloon"></div>
+</template>
+
+<script>
+/* =========================
+   Config & small helpers
+   ========================= */
+const recipientEl = document.getElementById('recipientName');
+const wishEl = document.getElementById('wishText');
+const nowDate = document.getElementById('nowDate');
+nowDate.textContent = new Date().toLocaleDateString('hi-IN', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+/* If you want to change the name programmatically, set here: */
+let recipientName = 'Madhovi'; // <-- change name here if needed
+recipientEl.textContent = recipientName;
+
+/* =========================
+   Notification System
+   ========================= */
+function showNotification(message, duration = 2000) {
+  const notif = document.createElement('div');
+  notif.className = 'notification';
+  notif.textContent = message;
+  document.body.appendChild(notif);
+  
+  // Show notification
+  setTimeout(() => notif.style.transform = 'translateX(0)', 100);
+  
+  // Hide and remove after duration
+  setTimeout(() => {
+    notif.style.transform = 'translateX(120%)';
+    setTimeout(() => {
+      if (notif.parentNode) {
+        notif.parentNode.removeChild(notif);
+      }
+    }, 300);
+  }, duration);
+}
+
+/* =========================
+   Confetti (Canvas)
+   Lightweight confetti engine
+   ========================= */
+const confettiCanvas = document.getElementById('confetti');
+const ctx = confettiCanvas.getContext('2d');
+let confettiPieces = [];
+let confettiRunning = false;
+
+function resizeCanvas(){ 
+  confettiCanvas.width = window.innerWidth; 
+  confettiCanvas.height = window.innerHeight; 
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function rand(min,max){ return Math.random()*(max-min)+min; }
+
+function spawnConfetti(count=120){
+  for(let i=0;i<count;i++){
+    confettiPieces.push({
+      x: rand(0, confettiCanvas.width),
+      y: rand(-confettiCanvas.height, 0),
+      size: rand(6, 14),
+      speedY: rand(1, 5),
+      speedX: rand(-1, 1),
+      rot: rand(0, Math.PI*2),
+      vr: rand(-0.08, 0.08),
+      color: ['#ff6b6b','#ffd86b','#6bffce','#6b9bff','#cc7bff'][Math.floor(rand(0,5))],
+      shape: Math.random() > 0.5 ? 'rect' : 'circle'
+    });
+  }
+  if(!confettiRunning) startConfetti();
+}
+
+function startConfetti(){
+  confettiRunning = true;
+  (function loop(){
+    if(!confettiRunning) return;
+    ctx.clearRect(0,0,confettiCanvas.width, confettiCanvas.height);
+    for(let i=confettiPieces.length-1;i>=0;i--){
+      const p = confettiPieces[i];
+      p.x += p.speedX + Math.sin(p.rot*2)*0.6;
+      p.y += p.speedY;
+      p.rot += p.vr;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      if(p.shape==='rect') ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size*0.6);
+      else { ctx.beginPath(); ctx.arc(0,0,p.size/2,0,Math.PI*2); ctx.fill(); }
+      ctx.restore();
+      if(p.y - p.size > confettiCanvas.height) confettiPieces.splice(i,1);
+    }
+    requestAnimationFrame(loop);
+  })();
+}
+
+/* Button to launch confetti */
+document.getElementById('btnConfetti').addEventListener('click', ()=>{
+  spawnConfetti(160);
+  showNotification('🎊 Confetti Time!');
+});
+
+/* =========================
+   Balloons
+   ========================= */
+let balloonsOn = true;
+const stage = document.querySelector('.stage');
+const balloonTpl = document.getElementById('balloonTpl').content.firstElementChild;
+
+function makeBalloon(xPercent, color, delay, scale=1, leftOffset=0){
+  const b = balloonTpl.cloneNode(true);
+  b.style.left = xPercent + '%';
+  b.style.background = color;
+  b.style.animationDuration = (8 + Math.random()*7) + 's';
+  b.style.animationDelay = (delay || Math.random()*2) + 's';
+  b.style.transform = `translateY(0) scale(${scale})`;
+  b.style.bottom = (-10 - Math.random()*10)+'%';
+  b.style.zIndex = 10;
+  b.style.opacity = 0.98;
+  b.style.filter = 'drop-shadow(0 8px 18px rgba(0,0,0,0.25))';
+  document.body.appendChild(b);
+  // remove after long time
+  setTimeout(()=>{ if(b.parentNode) b.remove(); }, 35000);
+  return b;
+}
+
+// initial balloons
+const balloonColors = ['linear-gradient(180deg,#ff9aa2,#ff7b91)','linear-gradient(180deg,#ffd86b,#ffb86b)','linear-gradient(180deg,#8be9c5,#4fd7a6)','linear-gradient(180deg,#9b8bff,#6f5bff)'];
+function spawnInitialBalloons(){
+  for(let i=0;i<10;i++){
+    const left = 6 + i*9 + (Math.random()*6 - 3);
+    makeBalloon(left, balloonColors[i%balloonColors.length], i*0.1, 0.9 + Math.random()*0.3);
+  }
+}
+spawnInitialBalloons();
+
+document.getElementById('btnBalloons').addEventListener('click', ()=>{
+  if(!balloonsOn){
+    spawnInitialBalloons();
+    balloonsOn = true;
+    showNotification('🎈 Balloons enabled!');
+    return;
+  }
+  // remove existing balloons
+  document.querySelectorAll('.balloon').forEach(b => b.remove());
+  balloonsOn = false;
+  showNotification('🎈 Balloons disabled');
+});
+
+/* periodically spawn */
+setInterval(()=>{
+  if(!balloonsOn) return;
+  const left = rand(6,88);
+  const color = balloonColors[Math.floor(rand(0,balloonColors.length))];
+  makeBalloon(left, color, 0, 0.85 + Math.random()*0.45);
+}, 3000);
+
+/* =========================
+   Melody using Web Audio (simple arpeggio)
+   ========================= */
+let audioCtx = null;
+let playing = false;
+let melodyInterval = null;
+const btnPlay = document.getElementById('btnPlay');
+
+function startMelody(){
+  if(!window.AudioContext && !window.webkitAudioContext) {
+    showNotification('❌ Audio not supported in your browser');
+    return;
+  }
+  try {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const notes = [440, 523.25, 659.25, 880]; // A4,C5,E5,A5
+    let idx = 0;
+    melodyInterval = setInterval(()=>{
+      // short tone
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = 'sine';
+      o.frequency.value = notes[idx%notes.length];
+      g.gain.value = 0.0001;
+      o.connect(g);
+      g.connect(audioCtx.destination);
+      o.start();
+      g.gain.exponentialRampToValueAtTime(0.12, audioCtx.currentTime + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6);
+      setTimeout(()=>{
+        try { o.stop(); } catch(e) {}
+      }, 800);
+      idx++;
+    }, 400);
+    playing = true;
+    btnPlay.textContent = '⏸ Pause Melody';
+    btnPlay.setAttribute('aria-pressed','true');
+    showNotification('🎵 Music playing...');
+  } catch (error) {
+    showNotification('❌ Could not play music');
+    console.error('Audio error:', error);
+  }
+}
+
+function stopMelody(){
+  if(melodyInterval) clearInterval(melodyInterval);
+  melodyInterval = null;
+  try{ 
+    if(audioCtx) {
+      audioCtx.close().catch(() => {});
+    }
+  } catch(e){}
+  audioCtx = null;
+  playing = false;
+  btnPlay.textContent = '▶︎ Play Melody';
+  btnPlay.setAttribute('aria-pressed','false');
+  showNotification('⏸ Music stopped');
+}
+
+btnPlay.addEventListener('click', ()=>{
+  if(!playing) startMelody(); else stopMelody();
+});
+
+/* =========================
+   Theme Wizard
+   ========================= */
+document.getElementById('btnWizard').addEventListener('click', () => {
+  const themes = [
+    { name: "Classic", bg1: "#0f172a", bg2: "#0b3b3b", accent: "#ff6b6b" },
+    { name: "Purple", bg1: "#1e1b4b", bg2: "#4c1d95", accent: "#c084fc" },
+    { name: "Ocean", bg1: "#0c4a6e", bg2: "#0369a1", accent: "#38bdf8" },
+    { name: "Nature", bg1: "#1a2f05", bg2: "#365314", accent: "#84cc16" },
+    { name: "Sunset", bg1: "#831843", bg2: "#701a75", accent: "#f97316" },
+    { name: "Royal", bg1: "#312e81", bg2: "#1e1b4b", accent: "#f59e0b" }
+  ];
+  
+  const currentTheme = themes[Math.floor(Math.random() * themes.length)];
+  document.documentElement.style.setProperty('--bg1', currentTheme.bg1);
+  document.documentElement.style.setProperty('--bg2', currentTheme.bg2);
+  document.documentElement.style.setProperty('--accent', currentTheme.accent);
+  
+  // Save theme preference
+  savePreferences();
+  
+  showNotification(`🎨 ${currentTheme.name} Theme Applied!`);
+});
+
+/* =========================
+   Preset Wishes
+   ========================= */
+const presetWishes = [
+  "जन्मदिन की ढेर सारी शुभकामनाएं! आपकी जिंदगी खुशियों से भरी रहे! 🎂✨",
+  "भगवान करे आपकी उम्र लंबी हो और आप हमेशा खुश रहो! 🌟🎉",
+  "आपके सभी सपने सच हो, और हर दिन नई खुशियाँ लेकर आए! 💫🎈",
+  "मुस्कान आपके चेहरे पर हमेशा बनी रहे, यही कामना है हमारी! 😊🎁",
+  "हर पल नया उत्साह लाए, हर दिन नई खुशियाँ लाए! 🌈🎊",
+  "आपका दिन मंगलमय हो और जीवन सुख-समृद्धि से भरपूर हो! 🙏💝"
+];
+
+document.getElementById('btnPresetWishes').addEventListener('click', () => {
+  const randomWish = presetWishes[Math.floor(Math.random() * presetWishes.length)];
+  wishEl.textContent = randomWish;
+  savePreferences();
+  showNotification('✨ New wish applied!');
+});
+
+/* =========================
+   Interactive Cake
+   ========================= */
+const cake = document.getElementById('cake');
+cake.style.pointerEvents = 'auto'; // Enable clicking
+cake.style.cursor = 'pointer';
+
+cake.addEventListener('click', (e) => {
+  const candles = document.querySelectorAll('.candle');
+  let allOut = true;
+  
+  candles.forEach(candle => {
+    const flame = candle.querySelector('.flame');
+    if (flame.style.opacity !== '0') {
+      flame.style.opacity = '0';
+      flame.style.transition = 'opacity 0.3s ease';
+      allOut = false;
+      
+      // Smoke effect
+      const smoke = document.createElement('div');
+      smoke.style.cssText = `
+        position: absolute; 
+        top: -10px; 
+        left: 50%;
+        width: 8px; 
+        height: 20px; 
+        background: rgba(255,255,255,0.6);
+        border-radius: 50%; 
+        filter: blur(4px);
+        animation: smokeRise 1.5s ease-out forwards;
+        pointer-events: none;
+      `;
+      candle.appendChild(smoke);
+      setTimeout(() => {
+        if (smoke.parentNode) smoke.remove();
+      }, 1500);
+    }
+  });
+  
+  if (allOut) {
+    // Relight all candles
+    candles.forEach(candle => {
+      const flame = candle.querySelector('.flame');
+      flame.style.opacity = '1';
+    });
+    showNotification('🎂 Candles relit! Click again to blow out');
+  } else {
+    showNotification('🕯️ Candles blown out! Click cake to relight');
+    spawnConfetti(60); // Small confetti when blowing candles
+  }
+});
+
+/* =========================
+   Customize text (prompt in-page)
+   ========================= */
+document.getElementById('btnCustomize').addEventListener('click', ()=>{
+  const newName = prompt('Naam daalein (current: ' + recipientName + ')', recipientName);
+  if(newName && newName.trim().length>0){
+    recipientName = newName.trim();
+    recipientEl.textContent = recipientName;
+    savePreferences();
+  }
+  const newMsg = prompt('Birthday message (short):', wishEl.textContent);
+  if(newMsg !== null && newMsg.trim().length > 0){
+    wishEl.textContent = newMsg.trim();
+    savePreferences();
+  }
+});
+
+/* =========================
+   Local Storage Save/Load
+   ========================= */
+function savePreferences() {
+  const prefs = {
+    name: recipientName,
+    message: wishEl.textContent,
+    theme: {
+      bg1: getComputedStyle(document.documentElement).getPropertyValue('--bg1').trim(),
+      bg2: getComputedStyle(document.documentElement).getPropertyValue('--bg2').trim(),
+      accent: getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()
+    },
+    timestamp: new Date().getTime()
+  };
+  try {
+    localStorage.setItem('bdayCardPrefs', JSON.stringify(prefs));
+  } catch (e) {
+    console.warn('Could not save preferences:', e);
+  }
+}
+
+function loadPreferences() {
+  try {
+    const saved = localStorage.getItem('bdayCardPrefs');
+    if (saved) {
+      const prefs = JSON.parse(saved);
+      
+      // Load name and message
+      if (prefs.name && prefs.name.trim().length > 0) {
+        recipientName = prefs.name;
+        recipientEl.textContent = recipientName;
+      }
+      
+      if (prefs.message && prefs.message.trim().length > 0) {
+        wishEl.textContent = prefs.message;
+      }
+      
+      // Load theme if it exists and is valid
+      if (prefs.theme && prefs.theme.bg1 && prefs.theme.bg2 && prefs.theme.accent) {
+        document.documentElement.style.setProperty('--bg1', prefs.theme.bg1);
+        document.documentElement.style.setProperty('--bg2', prefs.theme.bg2);
+        document.documentElement.style.setProperty('--accent', prefs.theme.accent);
+      }
+    }
+  } catch (e) {
+    console.warn('Could not load preferences:', e);
+  }
+}
+
+// Load preferences on page load
+document.addEventListener('DOMContentLoaded', loadPreferences);
+
+/* =========================
+   Auto-play Welcome Sequence
+   ========================= */
+function welcomeSequence() {
+  // Small delay for page load
+  setTimeout(() => {
+    spawnConfetti(80);
+    showNotification('🎉 Happy Birthday!', 3000);
+  }, 1000);
+  
+  // Candle glow effect after a delay
+  setTimeout(() => {
+    document.querySelectorAll('.candle').forEach((candle, i) => {
+      setTimeout(() => {
+        const flame = candle.querySelector('.flame');
+        flame.style.filter = 'blur(.4px) drop-shadow(0 0 8px #ff6b6b)';
+      }, i * 300);
+    });
+  }, 1500);
+}
+
+// Start welcome sequence after page loads
+window.addEventListener('load', welcomeSequence);
+
+/* =========================
+   Screenshot / download card
+   (Uses HTMLCanvas to render a simplified image)
+   ========================= */
+document.getElementById('btnScreenshot').addEventListener('click', async ()=>{
+  try{
+    // We'll render a simplified snapshot with the name + cake on a canvas
+    const canvas = document.createElement('canvas');
+    const w = 1200, h = 675;
+    canvas.width = w; canvas.height = h;
+    const c = canvas.getContext('2d');
+
+    // Get current theme colors
+    const styles = getComputedStyle(document.documentElement);
+    const bg1 = styles.getPropertyValue('--bg1').trim();
+    const bg2 = styles.getPropertyValue('--bg2').trim();
+    const accent = styles.getPropertyValue('--accent').trim();
+
+    // background
+    const g = c.createLinearGradient(0,0,w,h);
+    g.addColorStop(0, bg1); 
+    g.addColorStop(1, bg2);
+    c.fillStyle = g; 
+    c.fillRect(0,0,w,h);
+
+    // greeting text
+    c.fillStyle = '#fff';
+    c.font = 'bold 60px system-ui, Arial';
+    c.fillText('Happy Birthday', 80, 140);
+    c.font = 'bold 72px system-ui, Arial';
+    c.fillStyle = accent;
+    c.fillText(recipientName, 80, 230);
+
+    // small message
+    c.fillStyle = 'rgba(255,255,255,0.85)';
+    c.font = '22px system-ui, Arial';
+    drawMultilineText(c, wishEl.textContent, 80, 280, 1040, 28);
+
+    // simple cake drawing (stylized)
+    drawCake(c, w - 420, h - 260);
+
+    // convert and download
+    const url = canvas.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = url; 
+    a.download = `Happy_Birthday_${recipientName.replace(/\s+/g,'_')}.png`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    
+    showNotification('📷 Card downloaded!');
+  }catch(err){
+    console.error('Screenshot error:', err);
+    showNotification('❌ Download failed. Try again.');
+  }
+});
+
+function drawMultilineText(ctx, text, x, y, maxWidth, lineHeight){
+  const words = text.split(' ');
+  let line = '', testLine = '';
+  let currentY = y;
+  
+  for(let n=0;n<words.length;n++){
+    testLine = line + words[n] + ' ';
+    const metrics = ctx.measureText(testLine);
+    if (metrics.width > maxWidth && n > 0) {
+      ctx.fillText(line, x, currentY);
+      line = words[n] + ' ';
+      currentY += lineHeight;
+    } else {
+      line = testLine;
+    }
+  }
+  ctx.fillText(line, x, currentY);
+}
+
+function drawCake(ctx, x, y){
+  // base
+  ctx.fillStyle = '#5c2525';
+  roundRect(ctx, x, y - 80, 260, 80, 18);
+  // top layer
+  ctx.fillStyle = '#ff9f9f';
+  roundRect(ctx, x + 10, y - 140, 240, 70, 16);
+  // icing
+  ctx.fillStyle = '#fff7e6';
+  ctx.fillRect(x + 20, y - 150, 220, 20);
+  // candles
+  for(let i=0;i<3;i++){
+    const cx = x + 60 + i*60;
+    ctx.fillStyle = '#fffef0';
+    ctx.fillRect(cx, y - 190, 8, 40);
+    // flame
+    ctx.beginPath();
+    ctx.fillStyle = '#ffd86b';
+    ctx.ellipse(cx + 4, y - 198, 6, 10, 0, 0, Math.PI*2);
+    ctx.fill();
+  }
+}
+
+function roundRect(ctx, x, y, w, h, r){
+  if (w < 2 * r) r = w / 2;
+  if (h < 2 * r) r = h / 2;
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+  ctx.fill();
+}
+
+/* =========================
+   Accessibility & small polish
+   ========================= */
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'c' || e.key === 'C') {
+    spawnConfetti(120);
+    showNotification('🎊 Confetti shortcut activated!');
+  }
+});
+
+/* stop confetti loop when no pieces */
+setInterval(()=>{ 
+  if(confettiPieces.length===0) confettiRunning=false; 
+}, 700);
+
+/* Clean up balloons and notifications when leaving page */
+window.addEventListener('beforeunload', () => {
+  document.querySelectorAll('.balloon').forEach(b => b.remove());
+  document.querySelectorAll('.notification').forEach(n => n.remove());
+  stopMelody();
+});
+
+/* End of script */
+</script>
+</body>
+</html>
